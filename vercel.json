@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "VITE_WISP_URL=wss://freebuff-wisp.onrender.com/ pnpm build-static",
+  "outputDirectory": "build"
+}
