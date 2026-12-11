@@ -1,5 +1,6 @@
 import defaultApps from "#lib/assets/apps.js";
 import searchEngines from "chemicaljs/searchEngines";
+import { defaultWispUrl } from "#lib/wisp.js";
 
 function normalizeApps(list) {
   return list.map((app) => ({
@@ -15,9 +16,7 @@ class StorageManager {
   apps = $state(normalizeApps(defaultApps));
   settings = $state({
     transport: "epoxy",
-    wisp: import.meta.env.VITE_WISP_URL
-      ? import.meta.env.VITE_WISP_URL.replace("{host}", location.hostname)
-      : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`,
+    wisp: defaultWispUrl,
     maskTitle: "",
     maskIcon: "",
     searchEngine: searchEngines.google,

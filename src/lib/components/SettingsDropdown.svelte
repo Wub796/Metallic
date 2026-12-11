@@ -4,6 +4,7 @@
   import themes from "#lib/assets/themes.js";
   import { storage } from "#lib/storage.svelte.js";
   import { clearSiteData, normalizeUrl } from "#lib/utils.js";
+  import { defaultWispUrl } from "#lib/wisp.js";
   import {
     Ban,
     Check,
@@ -29,9 +30,7 @@
   let clearedHistory = $state(false);
   let clearedSiteData = $state(false);
   let timeoutId = null;
-  let defaultWisp = import.meta.env.VITE_WISP_URL
-    ? import.meta.env.VITE_WISP_URL.replace("{host}", location.hostname)
-    : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
+  let defaultWisp = defaultWispUrl;
 
   const activePreset = $derived(
     searchPresets.find((e) => e.url === storage.settings.searchEngine),
