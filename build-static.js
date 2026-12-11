@@ -28,6 +28,9 @@ const files = {
 for (const [out, src] of Object.entries(files)) {
   const target = path.join(DIST, out);
   await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.access(src).catch(() => {
+    throw new Error(`Missing ${src}. Check that chemicaljs and its scramjet dependencies are installed.`);
+  });
   await fs.copyFile(src, target);
   console.log(`build-static: ${out} <- ${path.relative(process.cwd(), src)}`);
 }

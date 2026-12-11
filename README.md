@@ -40,6 +40,18 @@ Run `pnpm dev` to run Metallic in development mode
 
 Run `pnpm build` to build Metallic to the `/build/` folder. If you are going to have an external wisp server and host Metallic statically use `pnpm run build-static` to bundle sw, controller, and Scramjet files.
 
+### Freebuff static deployment
+
+This fork uses the shared Wisp backend and has no public fallback:
+
+```bash
+VITE_WISP_URL=wss://freebuff-wisp.onrender.com/ pnpm run build-static
+```
+
+The output is in `build/`. The Vercel project `freebuff-metallic` serves
+`https://freebuff-metallic.vercel.app`. Deploy it with `vercel deploy --prod`.
+The project build command sets the same `VITE_WISP_URL`.
+
 ### Service
 
 Run `pnpm start` to run Metallic on `localhost:8000`
